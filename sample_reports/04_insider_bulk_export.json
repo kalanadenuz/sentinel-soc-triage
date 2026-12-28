@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-11-15T23:41:09Z",
+  "incident_id": "INC-2026-0519",
+  "title": "After-Hours Bulk CRM Export by Departing Employee",
+  "environment": "Enterprise SaaS (Salesforce CRM + Google Drive)",
+  "siem_alerts": [
+    {
+      "rule": "BULK_DATA_EXPORT_ANOMALY",
+      "user": "j.rodriguez@company.example",
+      "role": "Senior Account Executive",
+      "event": "Exported 18,450 customer contact records (61 MB CSV) at 23:28 UTC",
+      "baseline": "Average 40 records/day during 09:00-18:00 UTC"
+    },
+    {
+      "rule": "PERSONAL_CLOUD_UPLOAD",
+      "event": "Browser upload of leads_export_full.csv to personal Dropbox domain detected by DLP proxy",
+      "status": "Alert only (block mode disabled for Sales OU)"
+    }
+  ],
+  "hr_context": {
+    "employment_status": "Resignation submitted 2 days ago; final day scheduled in 12 days",
+    "manager_approval_for_export": false
+  },
+  "data_sensitivity": {
+    "contains_pii": true,
+    "fields": ["full_name", "corporate_email", "phone", "annual_contract_value", "renewal_date"],
+    "regulatory_scope": "GDPR / CCPA customer contact data"
+  },
+  "service_impact": {
+    "system_availability": "Unaffected",
+    "responder_note": "Any account suspension or HR/legal escalation requires explicit human leadership approval."
+  }
+}

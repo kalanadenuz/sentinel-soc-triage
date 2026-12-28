@@ -1,0 +1,18 @@
+Timestamp: 2026-11-03 08:52 UTC
+Incident ID: INC-2026-0501
+Title: Suspected Phishing & Malicious OAuth App Consent
+Environment: Corporate Identity (Microsoft 365 / Entra ID)
+
+Identity & Mail Telemetry:
+- 4 finance team users clicked a spoofed "Q4 Invoice Approval" link hosted on invoice-review-portal[.]net.
+- User m.silva granted OAuth consent to unverified app "DocSync Connector" requesting Mail.ReadWrite and Files.Read.All.
+- 2 new inbox forwarding rules created on m.silva's mailbox forwarding messages matching "wire" and "remittance" to an external Gmail address.
+- 1 failed MFA push fatigue burst (7 prompts in 3 minutes) on account k.perera before user denied the prompt.
+
+Service Impact:
+- Shared AP mailbox processes ~120 vendor payments per week.
+- No confirmed unauthorized wire transfer yet; treasury team has not been notified.
+- On-call: 1 IAM administrator and 1 SOC Tier-1 analyst available.
+
+Data Sensitivity:
+- Mailbox contains vendor bank details, PDF invoices, and employee W-9 / tax attachments.

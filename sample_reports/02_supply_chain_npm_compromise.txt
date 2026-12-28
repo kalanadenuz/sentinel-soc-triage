@@ -1,0 +1,18 @@
+Timestamp: 2026-11-07 16:14 UTC
+Incident ID: INC-2026-0508
+Title: Suspected Compromised Dependency in CI Build Runner
+Environment: GitHub Actions CI/CD + Production Container Registry
+
+Build & Network Telemetry:
+- Dependency audit flagged minor patch update "metrics-helper@2.4.9" installed during PR #814 build at 15:48 UTC.
+- Ephemeral runner ci-linux-07 executed a postinstall script reading environment variables and encoding stdout to base64.
+- Outbound POST request (18 KB) sent to cdn-telemetry-sync[.]io:443 — domain registered 3 days ago.
+- Docker image api-gateway:v4.12.0 built on ci-linux-07 was automatically pushed to production registry (not yet rolled out to prod cluster).
+
+Service Impact:
+- Staging cluster deployed api-gateway:v4.12.0 at 16:02 UTC.
+- Production cluster still runs verified image api-gateway:v4.11.6.
+- CI secrets accessible to the runner included REGISTRY_WRITE_TOKEN and STAGING_DB_URL.
+
+Data Sensitivity:
+- Staging DB contains anonymized seed data, but REGISTRY_WRITE_TOKEN allows pushing unsigned production images.

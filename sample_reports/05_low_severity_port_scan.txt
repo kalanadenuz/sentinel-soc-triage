@@ -1,0 +1,17 @@
+Timestamp: 2026-11-19 04:12 UTC
+Incident ID: INC-2026-0523
+Title: Automated Internet Port Scan on Public Bastion
+Environment: External Perimeter Firewall (DMZ)
+
+Firewall & IDS Telemetry:
+- Single external scanner IP 45.155.205.91 probed TCP ports 22, 23, 80, 443, 3389, and 8080 over 4 minutes.
+- 100% of connection attempts on non-public ports were dropped by perimeter ACLs.
+- Zero successful SSH authentications, zero HTTP 2xx responses on admin routes, and zero EDR alerts on DMZ hosts.
+- Threat feed tags IP as opportunistic internet-wide scanner (Shodan/Masscan-like noise).
+
+Service Impact:
+- CPU, bandwidth, and latency on all DMZ services remain normal.
+- No customer or internal data exposed.
+
+Data Sensitivity:
+- No sensitive assets or PII reachable from the scanned interface.

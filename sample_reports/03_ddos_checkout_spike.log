@@ -1,0 +1,8 @@
+2026-11-11T21:03:11Z [WAF] alert=L7_HTTP_FLOOD target=POST /api/v1/checkout/quote rps=14200 baseline_rps=480
+2026-11-11T21:03:18Z [WAF] sources=3180 unique IPs | top_asn=AS20473,AS14061 | user_agent_entropy=low
+2026-11-11T21:03:29Z [APM] service=checkout-api p95_latency=2840ms baseline=190ms error_rate_5xx=8.4%
+2026-11-11T21:03:45Z [APM] service=auth-api status=healthy cpu=34%
+2026-11-11T21:04:02Z [DB] postgres-primary connections=94% pool_cap=500 read_replica=healthy
+2026-11-11T21:04:15Z [OPS] note=No credential failures or privilege escalation observed in SIEM
+2026-11-11T21:04:30Z [OPS] note=On-call SRE available; pre-approved WAF rate-limit profile ready for immediate activation
+2026-11-11T21:04:40Z [BIZ] note=Flash sale active; expected peak legitimate traffic is ~900 rps; checkout degradation risks lost orders
