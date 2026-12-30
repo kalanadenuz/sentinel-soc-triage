@@ -4,18 +4,7 @@ Sentinel orchestrates eight specialized security agents via **LangGraph** to tra
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  Input[Incident Report] --> P[Parallel Triage<br/>Telemetry + Threat Intel + Impact]
-  P --> S[Severity Triage]
-  S --> Pl[Containment Planner]
-  Pl --> D[Adversarial Debate]
-  D --> G[Governance Gate]
-  G -- APPROVED --> C[Commander Brief]
-  G -- REQUIRES_HUMAN_REVIEW --> H[Human Gate Pause]
-  H -- Revise --> Pl
-  H -- Approve / Escalate --> C
-```
+![Sentinel Architecture](assets/architecture.png)
 
 ## Key Engineering Highlights
 
